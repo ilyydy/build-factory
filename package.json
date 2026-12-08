@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "clash-build": "tsx src/clash.build.ts",
-    "shadowrocket-build": "npx tsx src/shadowrocket.build.ts"
+    "build": "tsx src/build.ts",
+    "clash-build": "tsx src/build.ts clash",
+    "shadowrocket-build": "tsx src/build.ts shadowrocket"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +16,7 @@
     "@types/qrcode": "^1.5.5",
     "qrcode": "^1.5.3",
     "tsx": "^4.7.3",
-    "typescript": "^7.0.0"
+    "typescript": "^7.0.0",
+    "yaml": "^2.9.1"
   }
 }

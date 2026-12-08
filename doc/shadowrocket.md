@@ -3,8 +3,8 @@
 ## 一些参考链接
 
 * [Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)
-* [ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
-* [wlxuf Shadowrocket](https://github.com/wlxuf/Shadowrocket)
+* [V2Fly 域名分类](https://github.com/v2fly/domain-list-community)
+* [SynlenceRule 的 Shadowrocket 规则集](https://github.com/SynlenceLab/SynlenceRule/tree/main/Rules/Shadowrocket)
 * [chiupam tutorial](https://github.com/chiupam/tutorial)
 
 ## 快速使用方法
@@ -372,9 +372,9 @@ Shadowrocket内置了一个配置文件`default.conf`，其中包含了国内外
 
 配置文件的纯文本编写方法，请参考：
 
-* [懒人配置](https://raw.githubusercontent.com/wlxuf/Shadowrocket/main/lazy.conf)
+* [Johnshall 懒人基础配置](https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy.conf)
 
-* [懒人配置（含策略组）](https://raw.githubusercontent.com/wlxuf/Shadowrocket/main/lazy_group.conf)
+* [独立配置示例（含策略组）](shadowrocket-example.conf)
 
 ### 扩展配置
 
@@ -383,6 +383,8 @@ Shadowrocket内置了一个配置文件`default.conf`，其中包含了国内外
 * 配置b优先级高于配置a，该功能是对配置建立包含关系，以满足同时使用多个配置的需求。
 
 * 点击配置文件ⓘ - 通用 - 包含配置，可以修改或解除包含关系。
+
+* 本项目的 `my_*.conf` 通过 `include` 读取本机的 Johnshall 基础文件。导入时保留基础文件名，更新时分别刷新这两个配置。[配置和基础文件的对应关系](../README.md#shadowrocket-分流规则)
 
 ### 通用参数
 
@@ -529,12 +531,12 @@ Shadowrocket内置了一个配置文件`default.conf`，其中包含了国内外
 * 复制YouTube的规则集链接
 
 ```
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list
 ```
 
 * 点击配置文件ⓘ - 规则 - 右上角➕，类型选择`RULE-SET`，策略选择`PROXY`，输入框内粘贴“规则集链接”，保存完成（策略可以根据需求使用其他选项）。
 
-iOS系统没有常规分应用代理的操作，只能通过`域名` / `ip` / `ua`规则实现app分流效果。可自行抓包，或者订阅[blackmatrix7](https://github.com/blackmatrix7)的[规则集](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket)。如果引用的链接是域名集，添加规则时，类型请选择`DOMAIN-SET`。
+在这种用法中，Shadowrocket 按域名、IP 或 User-Agent 匹配 App 流量。可以使用现成的 Shadowrocket 规则集，也可以按实际访问的地址编写规则。带有 `DOMAIN-SUFFIX,` 等类型前缀的列表用 `RULE-SET`，只含域名的列表用 `DOMAIN-SET`。[SynlenceRule 的 Shadowrocket 规则集](https://github.com/SynlenceLab/SynlenceRule/tree/main/Rules/Shadowrocket)
 
 ### 更新规则集
 

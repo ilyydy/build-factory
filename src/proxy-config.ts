@@ -4,7 +4,12 @@ export const variants = [
   { name: 'my_lazy', title: '懒人配置', source: 'lazy.conf' },
 ];
 
-export const services = ['OpenAI', 'TikTok', 'Gemini', 'Anthropic'];
+export const services = [
+  { name: 'OpenAI', list: 'openai' },
+  { name: 'TikTok', list: 'tiktok' },
+  { name: 'Gemini', list: 'google-deepmind' },
+  { name: 'Anthropic', list: 'anthropic' },
+] as const;
 export const serviceRegions = ['新加坡', '台湾', '日本', '韩国', '美国'];
 
 export const regions = [
@@ -29,6 +34,6 @@ export const regions = [
 
 export const latencyTest = { intervalSeconds: 600, toleranceMs: 10, timeoutSeconds: 5 };
 
-export const blackmatrixRuleRoot = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule';
+export const releaseRoot = 'https://raw.githubusercontent.com/ilyydy/build-factory/release';
 export const ghproxyPrefix = 'https://ghproxy.net/';
 export const citylineDomain = 'cityline.com';

@@ -1,6 +1,4 @@
-import { writeArtifact } from './common';
 import {
-  blackmatrixRuleRoot,
   citylineDomain,
   ghproxyPrefix,
   latencyTest,
@@ -9,6 +7,7 @@ import {
   services,
   variants,
 } from './proxy-config';
+import { serviceRuleUrl } from './service-rules';
 
 const regionSubscription = '咕嘎云';
 const testUrl = 'http://www.gstatic.com/generate_204';
@@ -30,7 +29,7 @@ const regionGroups = regions
   )
   .join('\n');
 const serviceGroups = services
-  .map(name =>
+  .map(({ name }) =>
     [
       `${name} = select`,
       ...serviceRegions,
@@ -42,7 +41,7 @@ const serviceGroups = services
   )
   .join('\n');
 const serviceRules = services
-  .map(name => `RULE-SET,${ghproxyPrefix}${blackmatrixRuleRoot}/Shadowrocket/${name}/${name}.list,${name}`)
+  .map(({ list, name }) => `RULE-SET,${ghproxyPrefix}${serviceRuleUrl('shadowrocket', list)},${name}`)
   .join('\n');
 
 const time = new Date().toLocaleString('zh-CN', {
@@ -72,6 +71,6 @@ ${serviceRules}
 `;
 }
 
-for (const { name, title, source } of variants) {
-  writeArtifact(`${name}.conf`, renderProfile(title, source));
+export function buildShadowrocket() {
+  return new Map(variants.map(({ name, title, source }) => [`${name}.conf`, renderProfile(title, source)]));
 }
