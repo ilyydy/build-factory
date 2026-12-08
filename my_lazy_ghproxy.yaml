@@ -105,313 +105,312 @@ proxy-groups:
     proxies: ["新加坡","台湾","日本","韩国","美国","节点选择"]
 
 rule-providers:
-  blackmatrix-openai-openai:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml"
-    proxy: DIRECT
-    interval: 86400
-  blackmatrix-tiktok-tiktok:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml"
-    proxy: DIRECT
-    interval: 86400
-  blackmatrix-gemini-gemini:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml"
-    proxy: DIRECT
-    interval: 86400
-  blackmatrix-anthropic-anthropic:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Anthropic/Anthropic.yaml"
-    proxy: DIRECT
-    interval: 86400
-  proxyrules-ai:
+  v2fly-openai:
     type: http
     behavior: classical
     format: text
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AI.txt"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/openai.txt"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-youtube-youtube:
+  v2fly-tiktok:
     type: http
     behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml"
-    proxy: DIRECT
-    interval: 86400
-  blackmatrix-netflix-netflix:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml"
-    proxy: DIRECT
-    interval: 86400
-  blackmatrix-disney-disney:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml"
-    proxy: DIRECT
-    interval: 86400
-  my_lazy-proxy-1-domain:
-    type: http
-    behavior: domain
     format: text
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/my_lazy-proxy-1-domain.txt"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/tiktok.txt"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-hbo-hbo:
+  v2fly-google-deepmind:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/google-deepmind.txt"
+    proxy: DIRECT
+    interval: 86400
+  v2fly-anthropic:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/anthropic.txt"
+    proxy: DIRECT
+    interval: 86400
+  synlence-ai-ai:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/AI/AI_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-spotify-spotify:
+  synlence-youtube-youtube:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/YouTube/YouTube_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-telegram-telegram:
+  synlence-netflix-netflix:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Netflix/Netflix_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-paypal-paypal:
+  synlence-disney-disney:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Disney/Disney.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-twitter-twitter:
+  synlence-hbo-hbo:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/HBO/HBO.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-facebook-facebook:
+  synlence-spotify-spotify:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Spotify/Spotify_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-amazon-amazon:
+  synlence-telegram-telegram:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Amazon/Amazon.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Telegram/Telegram_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-sony-sony:
+  synlence-paypal-paypal:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sony/Sony.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/PayPal/PayPal.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-nintendo-nintendo:
+  synlence-twitter-twitter:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Twitter/Twitter_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-epic-epic:
+  synlence-facebook-facebook:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Facebook/Facebook_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-steamcn-steamcn:
+  synlence-amazon-amazon:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Amazon/Amazon_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-steam-steam:
+  synlence-sony-sony:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Sony/Sony.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-game-game:
+  synlence-nintendo-nintendo:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/Game.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Nintendo/Nintendo_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-github-github:
+  synlence-epic-epic:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Epic/Epic.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-microsoft-microsoft:
+  synlence-steamcn-steamcn:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/SteamCN/SteamCN.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-google-google:
+  synlence-steam-steam:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steam/Steam_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-apple-apple:
+  synlence-game-game:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Game/Game.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-bilibili-bilibili:
+  synlence-github-github:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/GitHub/GitHub.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-neteasemusic-neteasemusic:
+  synlence-microsoft-microsoft:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/NetEaseMusic/NetEaseMusic.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Microsoft/Microsoft.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-baidu-baidu:
+  synlence-google-google:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Baidu/Baidu.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Google/Google_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-douban-douban:
+  synlence-apple-apple:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouBan/DouBan.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Apple/Apple_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-wechat-wechat:
+  synlence-bilibili-bilibili:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/BiliBili/BiliBili_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-sina-sina:
+  synlence-neteasemusic-neteasemusic:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sina/Sina.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/NetEaseMusic/NetEaseMusic_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-zhihu-zhihu:
+  synlence-baidu-baidu:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Baidu/Baidu.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-xiaohongshu-xiaohongshu:
+  synlence-douban-douban:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/DouBan/DouBan.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-douyin-douyin:
+  synlence-wechat-wechat:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/WeChat/WeChat_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-global-global:
+  synlence-sina-sina:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Sina/Sina.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-china-china:
+  synlence-zhihu-zhihu:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Zhihu/Zhihu_No_Resolve.yaml"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-lan-lan:
+  synlence-xiaohongshu-xiaohongshu:
     type: http
     behavior: classical
     format: yaml
-    url: "https://ghproxy.net/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.yaml"
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/XiaoHongShu/XiaoHongShu.yaml"
+    proxy: DIRECT
+    interval: 86400
+  synlence-douyin-douyin:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/DouYin/DouYin.yaml"
+    proxy: DIRECT
+    interval: 86400
+  synlence-tiktok-tiktok:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/TikTok/TikTok.yaml"
+    proxy: DIRECT
+    interval: 86400
+  synlence-global-global:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Global/Global_No_Resolve.yaml"
+    proxy: DIRECT
+    interval: 86400
+  synlence-china-china:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/China/China_No_Resolve.yaml"
+    proxy: DIRECT
+    interval: 86400
+  synlence-lan-lan:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Lan/Lan.yaml"
     proxy: DIRECT
     interval: 86400
 
 rules:
   - "DOMAIN-SUFFIX,cityline.com,节点选择"
-  - "RULE-SET,blackmatrix-openai-openai,OpenAI"
-  - "RULE-SET,blackmatrix-tiktok-tiktok,TikTok"
-  - "RULE-SET,blackmatrix-gemini-gemini,Gemini"
-  - "RULE-SET,blackmatrix-anthropic-anthropic,Anthropic"
-  - "RULE-SET,proxyrules-ai,节点选择"
-  - "RULE-SET,blackmatrix-youtube-youtube,节点选择"
-  - "RULE-SET,blackmatrix-netflix-netflix,节点选择"
-  - "RULE-SET,blackmatrix-disney-disney,节点选择"
-  - "RULE-SET,my_lazy-proxy-1-domain,节点选择"
-  - "RULE-SET,blackmatrix-hbo-hbo,节点选择"
-  - "RULE-SET,blackmatrix-spotify-spotify,节点选择"
-  - "RULE-SET,blackmatrix-telegram-telegram,节点选择"
-  - "RULE-SET,blackmatrix-paypal-paypal,节点选择"
-  - "RULE-SET,blackmatrix-twitter-twitter,节点选择"
-  - "RULE-SET,blackmatrix-facebook-facebook,节点选择"
-  - "RULE-SET,blackmatrix-amazon-amazon,节点选择"
-  - "RULE-SET,blackmatrix-sony-sony,节点选择"
-  - "RULE-SET,blackmatrix-nintendo-nintendo,节点选择"
-  - "RULE-SET,blackmatrix-epic-epic,节点选择"
-  - "RULE-SET,blackmatrix-steamcn-steamcn,节点选择"
-  - "RULE-SET,blackmatrix-steam-steam,节点选择"
-  - "RULE-SET,blackmatrix-game-game,节点选择"
-  - "RULE-SET,blackmatrix-github-github,节点选择"
-  - "RULE-SET,blackmatrix-microsoft-microsoft,节点选择"
-  - "RULE-SET,blackmatrix-google-google,节点选择"
-  - "RULE-SET,blackmatrix-apple-apple,DIRECT"
-  - "RULE-SET,blackmatrix-bilibili-bilibili,DIRECT"
-  - "RULE-SET,blackmatrix-neteasemusic-neteasemusic,DIRECT"
-  - "RULE-SET,blackmatrix-baidu-baidu,DIRECT"
-  - "RULE-SET,blackmatrix-douban-douban,DIRECT"
-  - "RULE-SET,blackmatrix-wechat-wechat,DIRECT"
-  - "RULE-SET,blackmatrix-sina-sina,DIRECT"
-  - "RULE-SET,blackmatrix-zhihu-zhihu,DIRECT"
-  - "RULE-SET,blackmatrix-xiaohongshu-xiaohongshu,DIRECT"
-  - "RULE-SET,blackmatrix-douyin-douyin,DIRECT"
-  - "RULE-SET,blackmatrix-tiktok-tiktok,节点选择"
-  - "RULE-SET,blackmatrix-global-global,节点选择"
-  - "RULE-SET,blackmatrix-china-china,DIRECT"
-  - "RULE-SET,blackmatrix-lan-lan,DIRECT"
+  - "RULE-SET,v2fly-openai,OpenAI"
+  - "RULE-SET,v2fly-tiktok,TikTok"
+  - "RULE-SET,v2fly-google-deepmind,Gemini"
+  - "RULE-SET,v2fly-anthropic,Anthropic"
+  - "RULE-SET,synlence-ai-ai,节点选择"
+  - "RULE-SET,synlence-youtube-youtube,节点选择"
+  - "RULE-SET,synlence-netflix-netflix,节点选择"
+  - "RULE-SET,synlence-disney-disney,节点选择"
+  - "RULE-SET,synlence-hbo-hbo,节点选择"
+  - "RULE-SET,synlence-spotify-spotify,节点选择"
+  - "RULE-SET,synlence-telegram-telegram,节点选择"
+  - "RULE-SET,synlence-paypal-paypal,节点选择"
+  - "RULE-SET,synlence-twitter-twitter,节点选择"
+  - "RULE-SET,synlence-facebook-facebook,节点选择"
+  - "RULE-SET,synlence-amazon-amazon,节点选择"
+  - "RULE-SET,synlence-sony-sony,节点选择"
+  - "RULE-SET,synlence-nintendo-nintendo,节点选择"
+  - "RULE-SET,synlence-epic-epic,节点选择"
+  - "RULE-SET,synlence-steamcn-steamcn,节点选择"
+  - "RULE-SET,synlence-steam-steam,节点选择"
+  - "RULE-SET,synlence-game-game,节点选择"
+  - "RULE-SET,synlence-github-github,节点选择"
+  - "RULE-SET,synlence-microsoft-microsoft,节点选择"
+  - "RULE-SET,synlence-google-google,节点选择"
+  - "RULE-SET,synlence-apple-apple,DIRECT"
+  - "RULE-SET,synlence-bilibili-bilibili,DIRECT"
+  - "RULE-SET,synlence-neteasemusic-neteasemusic,DIRECT"
+  - "RULE-SET,synlence-baidu-baidu,DIRECT"
+  - "RULE-SET,synlence-douban-douban,DIRECT"
+  - "RULE-SET,synlence-wechat-wechat,DIRECT"
+  - "RULE-SET,synlence-sina-sina,DIRECT"
+  - "RULE-SET,synlence-zhihu-zhihu,DIRECT"
+  - "RULE-SET,synlence-xiaohongshu-xiaohongshu,DIRECT"
+  - "RULE-SET,synlence-douyin-douyin,DIRECT"
+  - "RULE-SET,synlence-tiktok-tiktok,节点选择"
+  - "RULE-SET,synlence-global-global,节点选择"
+  - "RULE-SET,synlence-china-china,DIRECT"
+  - "RULE-SET,synlence-lan-lan,DIRECT"
   - "GEOIP,CN,DIRECT"
   - "MATCH,节点选择"

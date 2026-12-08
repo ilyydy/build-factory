@@ -105,32 +105,32 @@ proxy-groups:
     proxies: ["新加坡","台湾","日本","韩国","美国","节点选择"]
 
 rule-providers:
-  blackmatrix-openai-openai:
+  v2fly-openai:
     type: http
     behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml"
+    format: text
+    url: "https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/openai.txt"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-tiktok-tiktok:
+  v2fly-tiktok:
     type: http
     behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml"
+    format: text
+    url: "https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/tiktok.txt"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-gemini-gemini:
+  v2fly-google-deepmind:
     type: http
     behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml"
+    format: text
+    url: "https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/google-deepmind.txt"
     proxy: DIRECT
     interval: 86400
-  blackmatrix-anthropic-anthropic:
+  v2fly-anthropic:
     type: http
     behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Anthropic/Anthropic.yaml"
+    format: text
+    url: "https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/anthropic.txt"
     proxy: DIRECT
     interval: 86400
   my_white_ad-reject-1-domain:
@@ -192,10 +192,10 @@ rule-providers:
 
 rules:
   - "DOMAIN-SUFFIX,cityline.com,节点选择"
-  - "RULE-SET,blackmatrix-openai-openai,OpenAI"
-  - "RULE-SET,blackmatrix-tiktok-tiktok,TikTok"
-  - "RULE-SET,blackmatrix-gemini-gemini,Gemini"
-  - "RULE-SET,blackmatrix-anthropic-anthropic,Anthropic"
+  - "RULE-SET,v2fly-openai,OpenAI"
+  - "RULE-SET,v2fly-tiktok,TikTok"
+  - "RULE-SET,v2fly-google-deepmind,Gemini"
+  - "RULE-SET,v2fly-anthropic,Anthropic"
   - "RULE-SET,my_white_ad-reject-1-domain,REJECT"
   - "RULE-SET,my_white_ad-reject-1-classical,REJECT"
   - "RULE-SET,my_white_ad-direct-1-domain,DIRECT"
