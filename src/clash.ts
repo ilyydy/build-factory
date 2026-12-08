@@ -1,20 +1,21 @@
-import { writeArtifact } from './common';
 import {
-  blackmatrixRuleRoot,
   citylineDomain,
   ghproxyPrefix,
   latencyTest,
   regions,
+  releaseRoot,
   serviceRegions,
   services,
   variants,
 } from './proxy-config';
+import { serviceRuleUrl } from './service-rules';
+import { fetchSynlenceFiles, isSynlenceRule, synlenceProvider } from './synlence-rules';
 
 const upstream = [
   'https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release',
   'https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever',
 ];
-const release = 'https://raw.githubusercontent.com/ilyydy/build-factory/release';
+const blackmatrixRuleRoot = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule';
 const ruleDir = 'clash-rules';
 const license = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const proxy = '节点选择';
@@ -34,7 +35,7 @@ const proxyGroups = [
     timeout: timeoutSeconds * 1000,
     'empty-fallback': 'REJECT',
   })),
-  ...services.map(name => ({
+  ...services.map(({ name }) => ({
     name,
     type: 'select',
     proxies: [...serviceRegions, proxy],
@@ -105,7 +106,13 @@ async function fetchRoutes(source: string): Promise<Route[]> {
   throw new AggregateError(errors, `Unable to load ${source}`);
 }
 
-function externalProvider(url: string): [string, Provider] {
+function externalProvider(url: string, synlenceFiles: ReadonlySet<string>): [string, Provider] {
+  if (isSynlenceRule(url)) {
+    const provider = synlenceProvider(url, synlenceFiles);
+    return [provider.key, { url: provider.url, behavior: 'classical', format: 'yaml' }];
+  }
+
+  // Johnshall still uses this source for Apple News.
   const source = url.startsWith(`${blackmatrixRuleRoot}/`) &&
     url.slice(blackmatrixRuleRoot.length + 1).match(/^(?:Shadowrocket|QuantumultX)\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)\.list$/);
   if (source) {
@@ -116,6 +123,7 @@ function externalProvider(url: string): [string, Provider] {
     ];
   }
 
+  // Older Johnshall lazy profiles use this source for their base AI rule.
   if (url === 'https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AI.txt') {
     return ['proxyrules-ai', { url, behavior: 'classical', format: 'text' }];
   }
@@ -154,7 +162,7 @@ function renderProfile(header: string, providers: Map<string, Provider>, rules: 
   ].join('\n');
 }
 
-function compileProfile({ name, source }: Variant, routes: Route[]) {
+function compileProfile({ name, source }: Variant, routes: Route[], synlenceFiles: ReadonlySet<string>) {
   const header = [
     `# Johnshall / Shadowrocket-ADBlock-Rules-Forever: ${upstream[1]}/${source}`,
     `# Routing rules adapted for Mihomo by build-factory (CC BY-SA 4.0: ${license})`,
@@ -163,9 +171,9 @@ function compileProfile({ name, source }: Variant, routes: Route[]) {
   const providers = new Map<string, Provider>();
   const rules = [`DOMAIN-SUFFIX,${citylineDomain},${proxy}`];
 
-  for (const service of services) {
-    const [key, provider] = externalProvider(`${blackmatrixRuleRoot}/Shadowrocket/${service}/${service}.list`);
-    providers.set(key, provider);
+  for (const { list, name: service } of services) {
+    const key = `v2fly-${list}`;
+    providers.set(key, { url: serviceRuleUrl('clash', list), behavior: 'classical', format: 'text' });
     rules.push(`RULE-SET,${key},${service}`);
   }
 
@@ -198,7 +206,7 @@ function compileProfile({ name, source }: Variant, routes: Route[]) {
       const key = `${name}-${policy.toLowerCase()}-${block}-${behavior}`;
       const file = `${ruleDir}/${key}.txt`;
       artifacts.set(file, [header, ...entries, ''].join('\n'));
-      providers.set(key, { url: `${release}/${file}`, behavior, format: 'text' });
+      providers.set(key, { url: `${releaseRoot}/${file}`, behavior, format: 'text' });
       rules.push(`RULE-SET,${key},${target(policy)}`);
     }
     batch = [];
@@ -215,7 +223,7 @@ function compileProfile({ name, source }: Variant, routes: Route[]) {
     flushBatch();
     switch (type) {
       case 'RULE-SET': {
-        const [key, provider] = externalProvider(value);
+        const [key, provider] = externalProvider(value, synlenceFiles);
         providers.set(key, provider);
         rules.push(['RULE-SET', key, target(policy), ...options].join(','));
         break;
@@ -236,23 +244,24 @@ function compileProfile({ name, source }: Variant, routes: Route[]) {
   return artifacts;
 }
 
-async function build() {
-  const profiles = await Promise.all(variants.map(async variant => {
+export async function buildClash() {
+  const sources = await Promise.all(variants.map(async variant => {
     try {
-      return compileProfile(variant, await fetchRoutes(variant.source));
+      return { variant, routes: await fetchRoutes(variant.source) };
     } catch (error) {
       throw new Error(`Failed to build ${variant.name}.yaml`, { cause: error });
     }
   }));
-
-  for (const artifacts of profiles) {
-    for (const [file, content] of artifacts) {
-      writeArtifact(file, content);
+  const usesSynlence = sources.some(({ routes }) => routes.some(({ type, value }) =>
+    type === 'RULE-SET' && isSynlenceRule(value),
+  ));
+  const synlenceFiles = usesSynlence ? await fetchSynlenceFiles() : new Set<string>();
+  const profiles = sources.map(({ variant, routes }) => {
+    try {
+      return compileProfile(variant, routes, synlenceFiles);
+    } catch (error) {
+      throw new Error(`Failed to build ${variant.name}.yaml`, { cause: error });
     }
-  }
+  });
+  return new Map(profiles.flatMap(artifacts => [...artifacts]));
 }
-
-build().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
