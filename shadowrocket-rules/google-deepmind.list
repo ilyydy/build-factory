@@ -1,6 +1,6 @@
-# v2fly/domain-list-community google-deepmind, release 20261208070826, commit 9841dd80a8f23c0281e7c8f1d568037694b3b40c
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261208070826
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/9841dd80a8f23c0281e7c8f1d568037694b3b40c/LICENSE
+# v2fly/domain-list-community google-deepmind, release 20261210040053, commit af726614e140010acaafbc8f2c26899ba048de1e
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261210040053
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/af726614e140010acaafbc8f2c26899ba048de1e/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
