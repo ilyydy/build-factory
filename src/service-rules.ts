@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { fetchUpstream } from './common';
-import { releaseRoot, services } from './proxy-config';
+import { defaultProxyLists, releaseRoot, services } from './proxy-config';
 
 const repository = 'https://github.com/v2fly/domain-list-community';
 const releaseApi = 'https://api.github.com/repos/v2fly/domain-list-community/releases';
@@ -82,7 +82,7 @@ export async function buildServiceRules(clients: readonly Client[]) {
 
   console.log(`V2Fly domain-list-community ${tag} (${commit})`);
   const artifacts = new Map([[licenseFile, license]]);
-  for (const { list } of services) {
+  for (const list of [...services.map(service => service.list), ...defaultProxyLists]) {
     const matches = lists.filter(entry => entry?.name === list);
     const [entry] = matches;
     if (matches.length !== 1 || !Array.isArray(entry.rules) || !entry.length || entry.rules.length !== entry.length) {

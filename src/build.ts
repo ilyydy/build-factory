@@ -1,5 +1,6 @@
 import { buildClash } from './clash';
 import { writeArtifact } from './common';
+import { fetchJohnshallProfiles } from './johnshall';
 import { buildServiceRules, type Client } from './service-rules';
 import { buildShadowrocket } from './shadowrocket';
 
@@ -10,11 +11,14 @@ async function build() {
   }
 
   const clients: Client[] = client === undefined ? ['clash', 'shadowrocket'] : [client];
-  const outputs = await Promise.all([
+  const [serviceRules, profiles] = await Promise.all([
     buildServiceRules(clients),
-    ...clients.map(target => target === 'clash' ? buildClash() : buildShadowrocket()),
+    fetchJohnshallProfiles(),
   ]);
-  for (const artifacts of outputs) {
+  const outputs = await Promise.all(clients.map(target =>
+    target === 'clash' ? buildClash(profiles) : buildShadowrocket(profiles),
+  ));
+  for (const artifacts of [serviceRules, ...outputs]) {
     for (const [file, content] of artifacts) {
       writeArtifact(file, content);
     }
