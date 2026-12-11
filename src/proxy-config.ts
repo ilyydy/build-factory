@@ -36,4 +36,4 @@ export const latencyTest = { intervalSeconds: 600, toleranceMs: 10, timeoutSecon
 
 export const releaseRoot = 'https://raw.githubusercontent.com/ilyydy/build-factory/release';
 export const ghproxyPrefix = 'https://ghproxy.net/';
-export const citylineDomain = 'cityline.com';
+export const defaultProxyDomains = ['cityline.com', 'pypi.org', 'files.pythonhosted.org'];

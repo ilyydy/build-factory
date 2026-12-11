@@ -1,5 +1,5 @@
 import {
-  citylineDomain,
+  defaultProxyDomains,
   ghproxyPrefix,
   latencyTest,
   regions,
@@ -169,7 +169,7 @@ function compileProfile({ name, source }: Variant, routes: Route[], synlenceFile
   ].join('\n');
   const artifacts = new Map<string, string>();
   const providers = new Map<string, Provider>();
-  const rules = [`DOMAIN-SUFFIX,${citylineDomain},${proxy}`];
+  const rules = defaultProxyDomains.map(domain => `DOMAIN-SUFFIX,${domain},${proxy}`);
 
   for (const { list, name: service } of services) {
     const key = `v2fly-${list}`;

@@ -1,5 +1,5 @@
 import {
-  citylineDomain,
+  defaultProxyDomains,
   ghproxyPrefix,
   latencyTest,
   regions,
@@ -43,6 +43,7 @@ const serviceGroups = services
 const serviceRules = services
   .map(({ list, name }) => `RULE-SET,${ghproxyPrefix}${serviceRuleUrl('shadowrocket', list)},${name}`)
   .join('\n');
+const defaultProxyRules = defaultProxyDomains.map(domain => `DOMAIN-SUFFIX,${domain},PROXY`).join('\n');
 
 const time = new Date().toLocaleString('zh-CN', {
   timeZone: 'Asia/Shanghai',
@@ -65,7 +66,7 @@ ${serviceGroups}
 
 
 [Rule]
-DOMAIN-SUFFIX,${citylineDomain},PROXY
+${defaultProxyRules}
 ${serviceRules}
 
 `;
