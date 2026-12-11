@@ -185,6 +185,8 @@ rule-providers:
 
 rules:
   - "DOMAIN-SUFFIX,cityline.com,节点选择"
+  - "DOMAIN-SUFFIX,pypi.org,节点选择"
+  - "DOMAIN-SUFFIX,files.pythonhosted.org,节点选择"
   - "RULE-SET,v2fly-openai,OpenAI"
   - "RULE-SET,v2fly-tiktok,TikTok"
   - "RULE-SET,v2fly-google-deepmind,Gemini"
