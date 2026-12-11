@@ -1,12 +1,13 @@
 import {
   defaultProxyDomains,
+  defaultProxyLists,
   ghproxyPrefix,
   latencyTest,
   regions,
   serviceRegions,
   services,
-  variants,
 } from './proxy-config';
+import { johnshallLicense, johnshallPage, type JohnshallProfile } from './johnshall';
 import { serviceRuleUrl } from './service-rules';
 
 const regionSubscription = '咕嘎云';
@@ -26,8 +27,7 @@ const regionGroups = regions
       'select=0',
       `policy-regex-filter=(?i)(${name}|${shadowrocketAliases})`,
     ].join(','),
-  )
-  .join('\n');
+  );
 const serviceGroups = services
   .map(({ name }) =>
     [
@@ -38,40 +38,38 @@ const serviceGroups = services
       'select=0',
       `url=${testUrl}`,
     ].join(','),
-  )
-  .join('\n');
-const serviceRules = services
-  .map(({ list, name }) => `RULE-SET,${ghproxyPrefix}${serviceRuleUrl('shadowrocket', list)},${name}`)
-  .join('\n');
-const defaultProxyRules = defaultProxyDomains.map(domain => `DOMAIN-SUFFIX,${domain},PROXY`).join('\n');
+  );
 
-const time = new Date().toLocaleString('zh-CN', {
-  timeZone: 'Asia/Shanghai',
-  hour12: false,
-});
-
-function renderProfile(title: string, source: string) {
-  return `
-
-[General]
-# 基于${title}(https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)的扩展版本
-# ${time}
-include = ${source}
-
-
-[Proxy Group]
-${regionGroups}
-
-${serviceGroups}
-
-
-[Rule]
-${defaultProxyRules}
-${serviceRules}
-
-`;
+function ruleSet(list: string, policy: string) {
+  return `RULE-SET,${ghproxyPrefix}${serviceRuleUrl('shadowrocket', list)},${policy}`;
 }
 
-export function buildShadowrocket() {
-  return new Map(variants.map(({ name, title, source }) => [`${name}.conf`, renderProfile(title, source)]));
+const priorityRules = [
+  ...defaultProxyDomains.map(domain => `DOMAIN-SUFFIX,${domain},PROXY`),
+  ...services.map(({ list, name }) => ruleSet(list, name)),
+];
+const fallbackRules = defaultProxyLists.map(list => ruleSet(list, 'PROXY'));
+
+function renderProfile(profile: JohnshallProfile) {
+  const lines = [...profile.lines];
+  lines.splice(profile.finalRule, 0, ...fallbackRules);
+  lines.splice(profile.ruleStart + 1, 0, ...priorityRules);
+
+  const groups = [...regionGroups, ...serviceGroups];
+  const groupStart = lines.findIndex(line => line.trim() === '[Proxy Group]');
+  if (groupStart === -1) {
+    lines.splice(profile.ruleStart, 0, '[Proxy Group]', ...groups, '');
+  } else {
+    lines.splice(groupStart + 1, 0, ...groups);
+  }
+
+  return [
+    `# Johnshall / Shadowrocket-ADBlock-Rules-Forever: ${johnshallPage}/${profile.source}`,
+    `# Configuration adapted for ${profile.title} by build-factory (CC BY-SA 4.0: ${johnshallLicense})`,
+    ...lines,
+  ].join('\n');
+}
+
+export function buildShadowrocket(profiles: readonly JohnshallProfile[]) {
+  return new Map(profiles.map(profile => [`${profile.name}.conf`, renderProfile(profile)]));
 }

@@ -1,23 +1,19 @@
 import {
   defaultProxyDomains,
+  defaultProxyLists,
   ghproxyPrefix,
   latencyTest,
   regions,
   releaseRoot,
   serviceRegions,
   services,
-  variants,
 } from './proxy-config';
+import { johnshallLicense, johnshallPage, ruleText, type JohnshallProfile } from './johnshall';
 import { serviceRuleUrl } from './service-rules';
 import { fetchSynlenceFiles, isSynlenceRule, synlenceProvider } from './synlence-rules';
 
-const upstream = [
-  'https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release',
-  'https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever',
-];
 const blackmatrixRuleRoot = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule';
 const ruleDir = 'clash-rules';
-const license = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const proxy = '节点选择';
 const testUrl = 'https://www.gstatic.com/generate_204';
 const { intervalSeconds, toleranceMs, timeoutSeconds } = latencyTest;
@@ -42,7 +38,6 @@ const proxyGroups = [
   })),
 ];
 
-type Variant = (typeof variants)[number];
 type Policy = 'PROXY' | 'DIRECT' | 'REJECT';
 type Provider = { url: string; behavior: 'classical' | 'domain'; format: 'yaml' | 'text' };
 type Route = { type: string; value: string; policy: Policy; options: string[] };
@@ -51,25 +46,8 @@ function target(policy: Policy) {
   return policy === 'PROXY' ? proxy : policy;
 }
 
-function readRoutes(config: string): Route[] {
-  const configLines = config.split(/\r?\n/).map(line => line.trim());
-  const start = configLines.indexOf('[Rule]');
-  if (start === -1) {
-    throw new Error('Missing upstream [Rule] section');
-  }
-
-  const lines: string[] = [];
-  for (const line of configLines.slice(start + 1)) {
-    if (line.startsWith('[')) break;
-    if (line && !/^(#|;|\/\/)/.test(line)) {
-      lines.push(line.replace(/\s+#.*$/, '').trim());
-    }
-  }
-
-  if (!lines.at(-1)?.startsWith('FINAL,')) {
-    throw new Error('The upstream [Rule] section must end with FINAL');
-  }
-
+function readRoutes(profile: JohnshallProfile): Route[] {
+  const lines = profile.lines.slice(profile.ruleStart + 1, profile.finalRule + 1).map(ruleText).filter(Boolean);
   return lines.map((line, index) => {
     const [type, value, destination, ...options] = line.split(',').map(field => field.trim());
     const policy = (type === 'FINAL' ? value : destination)?.toUpperCase();
@@ -87,23 +65,6 @@ function readRoutes(config: string): Route[] {
 
     return { type, value, policy, options };
   });
-}
-
-async function fetchRoutes(source: string): Promise<Route[]> {
-  const errors: unknown[] = [];
-  for (const base of [...upstream, ...upstream]) {
-    try {
-      const url = `${base}/${source}`;
-      const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-      if (!response.ok) {
-        throw new Error(`${url}: HTTP ${response.status}`);
-      }
-      return readRoutes(await response.text());
-    } catch (error) {
-      errors.push(error);
-    }
-  }
-  throw new AggregateError(errors, `Unable to load ${source}`);
 }
 
 function externalProvider(url: string, synlenceFiles: ReadonlySet<string>): [string, Provider] {
@@ -162,20 +123,21 @@ function renderProfile(header: string, providers: Map<string, Provider>, rules: 
   ].join('\n');
 }
 
-function compileProfile({ name, source }: Variant, routes: Route[], synlenceFiles: ReadonlySet<string>) {
+function compileProfile({ name, source }: JohnshallProfile, routes: Route[], synlenceFiles: ReadonlySet<string>) {
   const header = [
-    `# Johnshall / Shadowrocket-ADBlock-Rules-Forever: ${upstream[1]}/${source}`,
-    `# Routing rules adapted for Mihomo by build-factory (CC BY-SA 4.0: ${license})`,
+    `# Johnshall / Shadowrocket-ADBlock-Rules-Forever: ${johnshallPage}/${source}`,
+    `# Routing rules adapted for Mihomo by build-factory (CC BY-SA 4.0: ${johnshallLicense})`,
   ].join('\n');
   const artifacts = new Map<string, string>();
   const providers = new Map<string, Provider>();
   const rules = defaultProxyDomains.map(domain => `DOMAIN-SUFFIX,${domain},${proxy}`);
 
-  for (const { list, name: service } of services) {
+  function addV2FlyRule(list: string, policy: string) {
     const key = `v2fly-${list}`;
     providers.set(key, { url: serviceRuleUrl('clash', list), behavior: 'classical', format: 'text' });
-    rules.push(`RULE-SET,${key},${service}`);
+    rules.push(`RULE-SET,${key},${policy}`);
   }
+  for (const { list, name: service } of services) addV2FlyRule(list, service);
 
   let batch: Route[] = [];
   const blocks: Partial<Record<Policy, number>> = {};
@@ -232,6 +194,7 @@ function compileProfile({ name, source }: Variant, routes: Route[], synlenceFile
         rules.push([type, value, target(policy), ...options].join(','));
         break;
       case 'FINAL':
+        for (const list of defaultProxyLists) addV2FlyRule(list, proxy);
         rules.push(`MATCH,${target(policy)}`);
         break;
       default:
@@ -244,24 +207,24 @@ function compileProfile({ name, source }: Variant, routes: Route[], synlenceFile
   return artifacts;
 }
 
-export async function buildClash() {
-  const sources = await Promise.all(variants.map(async variant => {
+export async function buildClash(profiles: readonly JohnshallProfile[]) {
+  const sources = profiles.map(profile => {
     try {
-      return { variant, routes: await fetchRoutes(variant.source) };
+      return { profile, routes: readRoutes(profile) };
     } catch (error) {
-      throw new Error(`Failed to build ${variant.name}.yaml`, { cause: error });
+      throw new Error(`Failed to parse ${profile.source}`, { cause: error });
     }
-  }));
+  });
   const usesSynlence = sources.some(({ routes }) => routes.some(({ type, value }) =>
     type === 'RULE-SET' && isSynlenceRule(value),
   ));
   const synlenceFiles = usesSynlence ? await fetchSynlenceFiles() : new Set<string>();
-  const profiles = sources.map(({ variant, routes }) => {
+  const outputs = sources.map(({ profile, routes }) => {
     try {
-      return compileProfile(variant, routes, synlenceFiles);
+      return compileProfile(profile, routes, synlenceFiles);
     } catch (error) {
-      throw new Error(`Failed to build ${variant.name}.yaml`, { cause: error });
+      throw new Error(`Failed to build ${profile.name}.yaml`, { cause: error });
     }
   });
-  return new Map(profiles.flatMap(artifacts => [...artifacts]));
+  return new Map(outputs.flatMap(artifacts => [...artifacts]));
 }

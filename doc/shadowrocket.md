@@ -384,7 +384,7 @@ Shadowrocket内置了一个配置文件`default.conf`，其中包含了国内外
 
 * 点击配置文件ⓘ - 通用 - 包含配置，可以修改或解除包含关系。
 
-* 本项目的 `my_*.conf` 通过 `include` 读取本机的 Johnshall 基础文件。导入时保留基础文件名，更新时分别刷新这两个配置。[配置和基础文件的对应关系](../README.md#shadowrocket-分流规则)
+* 本项目发布的 `my_*.conf` 已合入 Johnshall 基础规则，可直接导入。此前用过 `include` 版本的用户也可以通过原订阅地址更新。[本项目配置](../README.md#shadowrocket-分流规则)
 
 ### 通用参数
 

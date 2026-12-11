@@ -85,7 +85,7 @@ proxy-providers:
 
 ### 构建产物
 
-运行 `npm run build` 后，两端配置和规则集生成在 `dist/`。基础规则跟随 Johnshall，OpenAI、TikTok、Gemini 和 Anthropic 使用 V2Fly 规则。[Johnshall 基础配置](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) · [V2Fly 规则库](https://github.com/v2fly/domain-list-community)
+运行 `npm run build` 后，两端配置和规则集生成在 `dist/`。Gemini 等专属策略组优先匹配，随后按 Johnshall 基础规则分流和拦截广告。V2Fly `google` 分类补充基础规则未覆盖的 Google 域名，命中后走默认代理。[Johnshall 基础配置](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) · [V2Fly 规则库](https://github.com/v2fly/domain-list-community)
 
 规则许可见 [Johnshall CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 和 [V2Fly MIT](https://github.com/v2fly/domain-list-community/blob/master/LICENSE)。
 
@@ -93,11 +93,11 @@ proxy-providers:
 
 ## Shadowrocket 分流规则
 
-先下载对应的 Johnshall 基础配置并保留文件名，再导入并启用本项目的配置。两个文件分别更新。如果节点订阅名称与配置里的 `咕嘎云` 不同，在地区策略组里选择自己的订阅。[使用指南](doc/shadowrocket.md)
+直接导入并启用本项目的配置。每份配置在构建时合入对应的 Johnshall 基础规则，更新本项目订阅即可同步。如果节点订阅名称与配置里的 `咕嘎云` 不同，在地区策略组里选择自己的订阅。[使用指南](doc/shadowrocket.md)
 
 ### 基于[黑名单过滤 + 广告](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever?tab=readme-ov-file#%E9%BB%91%E5%90%8D%E5%8D%95%E8%BF%87%E6%BB%A4--%E5%B9%BF%E5%91%8A)的分流规则
 
-Johnshall 基础配置：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_banlist_ad.conf>
+Johnshall 规则来源：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_banlist_ad.conf>
 
 GitHub Raw 规则地址：<https://raw.githubusercontent.com/ilyydy/build-factory/release/my_black_ad.conf>
 
@@ -113,7 +113,7 @@ ghproxy 规则地址：<https://ghproxy.net/https://raw.githubusercontent.com/il
 
 ### 基于[白名单过滤 + 广告](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever?tab=readme-ov-file#%E7%99%BD%E5%90%8D%E5%8D%95%E8%BF%87%E6%BB%A4--%E5%B9%BF%E5%91%8A)的分流规则
 
-Johnshall 基础配置：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_whitelist_ad.conf>
+Johnshall 规则来源：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_whitelist_ad.conf>
 
 GitHub Raw 规则地址：<https://raw.githubusercontent.com/ilyydy/build-factory/release/my_white_ad.conf>
 
@@ -129,7 +129,7 @@ ghproxy 规则地址：<https://ghproxy.net/https://raw.githubusercontent.com/il
 
 ### 基于[懒人配置](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever?tab=readme-ov-file#%E6%87%92%E4%BA%BA%E9%85%8D%E7%BD%AE)的分流规则
 
-Johnshall 基础配置：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy.conf>
+Johnshall 规则来源：<https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy.conf>
 
 GitHub Raw 规则地址：<https://raw.githubusercontent.com/ilyydy/build-factory/release/my_lazy.conf>
 
