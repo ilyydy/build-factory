@@ -189,6 +189,13 @@ rule-providers:
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleNews/AppleNews.yaml"
     proxy: DIRECT
     interval: 86400
+  v2fly-google:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/google.txt"
+    proxy: DIRECT
+    interval: 86400
 
 rules:
   - "DOMAIN-SUFFIX,cityline.com,节点选择"
@@ -207,4 +214,5 @@ rules:
   - "GEOIP,CN,DIRECT"
   - "RULE-SET,my_white_ad-direct-3-classical,DIRECT"
   - "RULE-SET,blackmatrix-applenews-applenews,节点选择"
+  - "RULE-SET,v2fly-google,节点选择"
   - "MATCH,节点选择"

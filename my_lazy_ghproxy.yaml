@@ -371,6 +371,13 @@ rule-providers:
     url: "https://ghproxy.net/https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Lan/Lan.yaml"
     proxy: DIRECT
     interval: 86400
+  v2fly-google:
+    type: http
+    behavior: classical
+    format: text
+    url: "https://ghproxy.net/https://raw.githubusercontent.com/ilyydy/build-factory/release/clash-rules/google.txt"
+    proxy: DIRECT
+    interval: 86400
 
 rules:
   - "DOMAIN-SUFFIX,cityline.com,节点选择"
@@ -415,4 +422,5 @@ rules:
   - "RULE-SET,synlence-china-china,DIRECT"
   - "RULE-SET,synlence-lan-lan,DIRECT"
   - "GEOIP,CN,DIRECT"
+  - "RULE-SET,v2fly-google,节点选择"
   - "MATCH,节点选择"
