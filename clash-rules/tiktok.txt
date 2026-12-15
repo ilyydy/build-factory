@@ -1,6 +1,6 @@
-# v2fly/domain-list-community tiktok, release 20261214122920, commit de0da556efcedcde5a4f8e8499207418de689981
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261214122920
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/de0da556efcedcde5a4f8e8499207418de689981/LICENSE
+# v2fly/domain-list-community tiktok, release 20261215090911, commit ed62611d7bee44136a630e233c29e4cd07cf155c
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261215090911
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/ed62611d7bee44136a630e233c29e4cd07cf155c/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,analytics.tiktok.com
 DOMAIN-SUFFIX,bytedapm.com
