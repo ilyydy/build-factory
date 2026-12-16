@@ -1,6 +1,6 @@
-# v2fly/domain-list-community anthropic, release 20261215090911, commit ed62611d7bee44136a630e233c29e4cd07cf155c
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261215090911
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/ed62611d7bee44136a630e233c29e4cd07cf155c/LICENSE
+# v2fly/domain-list-community anthropic, release 20261216034132, commit fbb87d2f0aae61a10d7c06287e97bf3ef120f701
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261216034132
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/fbb87d2f0aae61a10d7c06287e97bf3ef120f701/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,anthropic.com
