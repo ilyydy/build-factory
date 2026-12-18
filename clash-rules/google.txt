@@ -1,6 +1,6 @@
-# v2fly/domain-list-community google, release 20261216140025, commit 345470dac5b0f053cfa7733a93a8fc5858baed67
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261216140025
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/345470dac5b0f053cfa7733a93a8fc5858baed67/LICENSE
+# v2fly/domain-list-community google, release 20261217204955, commit a66d7331c93a0268eb9517b57ca288d1e05f9722
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261217204955
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/a66d7331c93a0268eb9517b57ca288d1e05f9722/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,0emm.com
 DOMAIN-SUFFIX,1e100.net
