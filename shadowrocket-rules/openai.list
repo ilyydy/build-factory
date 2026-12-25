@@ -1,6 +1,6 @@
-# v2fly/domain-list-community openai, release 20261223125516, commit 2bf8665122405d576138a21d3c7d98858850b3ef
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261223125516
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/2bf8665122405d576138a21d3c7d98858850b3ef/LICENSE
+# v2fly/domain-list-community openai, release 20261225063247, commit 917468fbb21e051cbb6402a8a8fd6ae9a65ebf04
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261225063247
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/917468fbb21e051cbb6402a8a8fd6ae9a65ebf04/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 # Omitted hostname regexp unsupported by Shadowrocket RULE-SET: ^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$
 DOMAIN-SUFFIX,chat.com
