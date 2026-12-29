@@ -1,6 +1,6 @@
-# v2fly/domain-list-community google-deepmind, release 20261228061912, commit a7c1bf078fcf19d9853a74b913b1be8acbf2b9e6
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261228061912
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/a7c1bf078fcf19d9853a74b913b1be8acbf2b9e6/LICENSE
+# v2fly/domain-list-community google-deepmind, release 20261229064252, commit 37a5d6a1fe1febf4ca253f976683826b96756f0a
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261229064252
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/37a5d6a1fe1febf4ca253f976683826b96756f0a/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.google.dev
@@ -20,6 +20,7 @@ DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,labs.google
