@@ -1,6 +1,6 @@
-# v2fly/domain-list-community openai, release 20261230035147, commit 365e53a8a2b1785bcd0f283f313d48f47a323276
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261230035147
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/365e53a8a2b1785bcd0f283f313d48f47a323276/LICENSE
+# v2fly/domain-list-community openai, release 20261231063245, commit a54b319844636541ebe75d7b0d35cf390cd631a6
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20261231063245
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
