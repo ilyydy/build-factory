@@ -1,6 +1,6 @@
-# v2fly/domain-list-community google, release 20270101043415, commit 6b562c47662274fd1c274e0ff6add469d31e3d14
-# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20270101043415
-# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/6b562c47662274fd1c274e0ff6add469d31e3d14/LICENSE
+# v2fly/domain-list-community google, release 20270102015221, commit 5d526cdba0b04c91c4324bf258c25025ac2dbae7
+# Source release: https://github.com/v2fly/domain-list-community/releases/tag/20270102015221
+# MIT License, Copyright (c) 2018-2019 V2Ray: https://github.com/v2fly/domain-list-community/blob/5d526cdba0b04c91c4324bf258c25025ac2dbae7/LICENSE
 # License distributed with this release: https://raw.githubusercontent.com/ilyydy/build-factory/release/v2fly-domain-list-community-LICENSE.txt
 # Omitted hostname regexp unsupported by Shadowrocket RULE-SET: ^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$
 # Omitted hostname regexp unsupported by Shadowrocket RULE-SET: ^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.xn--ngstr-lra8j\.com$
